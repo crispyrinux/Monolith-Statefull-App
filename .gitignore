@@ -1,0 +1,13 @@
+# Dependency directories
+node_modules/
+
+# Environment secrets — never commit real credentials
+.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS artefacts
+.DS_Store
+Thumbs.db

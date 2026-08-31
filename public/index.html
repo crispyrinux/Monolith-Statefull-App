@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Manajemen Puisi — PACS262521</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header Bar -->
+  <header class="navbar">
+    <div class="container navbar-content">
+      <div class="brand">
+        <h1>Monolith Statefull and Deployment</h1>
+        <span class="badge">Poetry App</span>
+      </div>
+      <div id="user-nav" class="user-nav hidden">
+        <span id="user-greeting">Halo, <strong id="username-display">User</strong></span>
+        <button id="logout-btn" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Global Alert Notification -->
+    <div id="alert-box" class="alert hidden">
+      <span id="alert-message"></span>
+      <button id="alert-close" class="alert-close">&times;</button>
+    </div>
+
+    <!-- Section A: Unauthenticated (Login & Register) -->
+    <section id="auth-section" class="card auth-card">
+      <div class="tab-header">
+        <button id="tab-login-btn" class="tab-btn active">Login</button>
+        <button id="tab-register-btn" class="tab-btn">Registrasi</button>
+      </div>
+
+      <!-- Form Login -->
+      <form id="login-form" class="form-body">
+        <h2>Masuk ke Akun Anda</h2>
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" name="username" required autocomplete="username" placeholder="Masukkan username" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" required autocomplete="current-password" placeholder="Masukkan password" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Login</button>
+      </form>
+
+      <!-- Form Register -->
+      <form id="register-form" class="form-body hidden">
+        <h2>Buat Akun Baru</h2>
+        <div class="form-group">
+          <label for="reg-username">Username</label>
+          <input type="text" id="reg-username" name="username" required autocomplete="username" placeholder="Pilih username unik" />
+        </div>
+        <div class="form-group">
+          <label for="reg-nama">Nama Lengkap</label>
+          <input type="text" id="reg-nama" name="nama" required autocomplete="name" placeholder="Nama lengkap Anda" />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" name="password" required autocomplete="new-password" placeholder="Minimal 6 karakter" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Daftar Akun</button>
+      </form>
+    </section>
+
+    <!-- Section B: Authenticated Application -->
+    <section id="app-section" class="app-layout hidden">
+      <!-- Left / Top: Form Submit Puisi -->
+      <div class="card">
+        <h2>Tambah Puisi Baru</h2>
+        <form id="puisi-form" class="form-body">
+          <div class="form-group">
+            <label for="puisi-judul">Judul Puisi</label>
+            <input type="text" id="puisi-judul" name="judul" required placeholder="Contoh: Senja di Pelabuhan" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="puisi-kategori">Kategori</label>
+              <input type="text" id="puisi-kategori" name="kategori" required placeholder="Contoh: Alam, Perasaan, Kehidupan" />
+            </div>
+            <div class="form-group">
+              <label for="puisi-keyword">Kata Kunci (Keywords)</label>
+              <input type="text" id="puisi-keyword" name="keyword" required placeholder="Contoh: senja, laut, ombak" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="puisi-isi">Isi Puisi</label>
+            <textarea id="puisi-isi" name="isi" rows="6" required placeholder="Tuliskan bait-bait puisi Anda di sini..."></textarea>
+          </div>
+
+          <button type="submit" id="submit-puisi-btn" class="btn btn-primary">Simpan & Kirim Puisi</button>
+        </form>
+      </div>
+
+      <!-- Right / Bottom: Daftar Puisi Saya -->
+      <div class="card">
+        <div class="card-header-flex">
+          <h2>Daftar Puisi Saya</h2>
+          <button id="refresh-puisi-btn" class="btn btn-outline btn-sm">Refresh List</button>
+        </div>
+
+        <div id="puisi-list-container">
+          <p class="text-muted">Memuat data puisi...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 PACS262521 — Monolithic Stateful Web Application</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
